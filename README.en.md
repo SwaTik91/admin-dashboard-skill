@@ -136,7 +136,7 @@ admin-dashboard-skill/
 │           ├── widgets-and-states.md     # widgets, KPIs, formats, 9 states
 │           ├── anti-patterns.md          # what to reject in review
 │           └── qa-checklist.md           # release checklist
-├── assets/                               # banner and preview
+├── assets/                               # banners and previews (RU and EN)
 ├── install.sh                            # one-command installer
 ├── README.md · README.en.md
 ├── CHANGELOG.md · CONTRIBUTING.md

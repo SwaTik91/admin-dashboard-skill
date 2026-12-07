@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Admin Dashboard Design, an agent skill" width="100%">
+  <img src="assets/banner.ru.svg" alt="Admin Dashboard Design — скилл для агентов" width="100%">
 </p>
 
 <p align="center">🇷🇺 Русский · <a href="README.en.md">🇬🇧 English</a></p>
@@ -111,7 +111,7 @@ curl -fsSL https://raw.githubusercontent.com/SwaTik91/admin-dashboard-skill/main
 Макет экрана, который получается по правилам скилла: четыре KPI с контекстом, график с пунктирным неполным периодом, плотная таблица, панель деталей справа.
 
 <p align="center">
-  <img src="assets/preview-dashboard.svg" alt="Макет админки по правилам скилла" width="100%">
+  <img src="assets/preview-dashboard.ru.svg" alt="Макет админки по правилам скилла" width="100%">
 </p>
 
 ## Принципы
@@ -136,7 +136,7 @@ admin-dashboard-skill/
 │           ├── widgets-and-states.md     # виджеты, KPI, форматы, 9 состояний
 │           ├── anti-patterns.md          # что отклонять на ревью
 │           └── qa-checklist.md           # чек-лист релиза
-├── assets/                               # баннер и превью
+├── assets/                               # баннеры и превью (RU и EN)
 ├── install.sh                            # установка одной командой
 ├── README.md · README.en.md
 ├── CHANGELOG.md · CONTRIBUTING.md
