@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Skill page / Страница скилла
+    url: https://ai.sharon-service.store/skills/admin-dashboard
+    about: Overview, install commands and zip download
+  - name: Developer site / Сайт разработчика
+    url: https://shalmievsharon.ru
+    about: Sharon Shalmiev and Miya
