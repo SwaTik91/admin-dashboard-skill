@@ -9,8 +9,10 @@ All notable changes to this project are documented here. Format based on [Keep a
 ### Fixed
 - `geo-ru` 0.5.1: a public hostname that resolves into `198.18.0.0/15` is treated as a fake-ip proxy (Clash, sing-box, and similar). The audit logs a note and continues. `--allow-private` is still required for real private, loopback, link-local, and metadata addresses (`10/8`, `172.16/12`, `192.168/16`, `127/8`, `169.254/16`, `::1`, `fc00::/7`, and the rest), and for a target that is itself an address in `198.18.0.0/15`.
 
+## [1.2.0] - 2026-12-08
+
 ### Added
-- `geo-ru` 0.5.1: installable skill for a Russian-language GEO audit (Yandex and Alice AI first). `SKILL.md`, block sub-skills, stdlib auditor `scripts/georu.py`, offline tests, and `selfcheck`.
+- `geo-ru` 0.5.0: installable skill for a Russian-language GEO audit (Yandex and Alice AI first). `SKILL.md`, block sub-skills, stdlib auditor `scripts/georu.py`, offline tests, and `selfcheck`.
 - Root catalog lists both skills. Install with `npx skills add SwaTik91/sharon-skills --skill geo-ru` or `--skill admin-dashboard-design`.
 
 ## [1.1.0] - 2026-12-08
