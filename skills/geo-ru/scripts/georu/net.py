@@ -1,12 +1,15 @@
 """Вежливый HTTP-клиент: только http/https, без частных адресов, с лимитом размера.
 
 Единственное место, где скилл открывает сокеты (кроме проверки DNS в verifybot).
+Диапазон 198.18.0.0/15 у публичного имени — fake-ip прокси, не частная сеть.
 """
 
 from __future__ import annotations
 
+import ipaddress
 import socket
 import ssl
+import sys
 import time
 import zlib
 from dataclasses import dataclass, field
@@ -28,6 +31,25 @@ BLOCKED_HOSTS = {
     "metadata.google.internal",
     "metadata.internal",
 }
+
+# RFC 2544. Clash, sing-box и похожие прокси подставляют эти адреса вместо DNS.
+FAKE_IP_NETWORK = ipaddress.ip_network("198.18.0.0/15")
+
+# Имена, которые не являются публичным доменом: для них 198.18/15 остаётся закрытым.
+_NON_PUBLIC_SUFFIXES = (
+    ".local",
+    ".localhost",
+    ".localdomain",
+    ".internal",
+    ".home",
+    ".lan",
+    ".intranet",
+    ".corp",
+    ".onion",
+    ".invalid",
+    ".arpa",
+    ".test",
+)
 
 
 class FetchError(Exception):
@@ -54,8 +76,6 @@ Transport = Callable[..., FetchResult]
 
 
 def is_public_ip(address: str) -> bool:
-    import ipaddress
-
     try:
         parsed = ipaddress.ip_address(address)
     except ValueError:
@@ -69,9 +89,45 @@ def is_public_ip(address: str) -> bool:
         or parsed.is_unspecified
     ):
         return False
+    if parsed.version == 4 and parsed in FAKE_IP_NETWORK:
+        return False
     if str(parsed) in {"169.254.169.254", "fd00:ec2::254"}:
         return False
     return True
+
+
+def is_benchmark_fake_ip(address: str) -> bool:
+    try:
+        parsed = ipaddress.ip_address(address)
+    except ValueError:
+        return False
+    return parsed.version == 4 and parsed in FAKE_IP_NETWORK
+
+
+def _is_ip_literal(host: str) -> bool:
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        return False
+    return True
+
+
+def _is_public_domain(host: str) -> bool:
+    name = host.lower().rstrip(".")
+    if not name or name in BLOCKED_HOSTS or name.endswith(".localhost"):
+        return False
+    if _is_ip_literal(name):
+        return False
+    if "." not in name:
+        return False
+    return not any(name.endswith(suffix) for suffix in _NON_PUBLIC_SUFFIXES)
+
+
+def _note_fake_ip(host: str, addresses: list[str]) -> None:
+    print(
+        "note: fake-ip proxy detected for %s (%s); continuing" % (host, ", ".join(addresses)),
+        file=sys.stderr,
+    )
 
 
 def _idna(host: str) -> str:
@@ -96,8 +152,20 @@ def resolve_public(host: str, port: int, allow_private: bool) -> list[str]:
             addresses.append(ip)
     if not addresses:
         raise FetchError("dns_failed", ascii_host)
-    if not allow_private and any(not is_public_ip(ip) for ip in addresses):
-        raise FetchError("blocked_private", ascii_host)
+    if not allow_private:
+        public_domain = _is_public_domain(ascii_host)
+        blocked: list[str] = []
+        fake: list[str] = []
+        for ip in addresses:
+            if public_domain and is_benchmark_fake_ip(ip):
+                fake.append(ip)
+                continue
+            if not is_public_ip(ip):
+                blocked.append(ip)
+        if blocked:
+            raise FetchError("blocked_private", ascii_host)
+        if fake:
+            _note_fake_ip(ascii_host, fake)
     return addresses
 
 

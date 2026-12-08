@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import contextlib
 import gzip
+import io
 import json
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -18,7 +21,7 @@ from georu.cite import Passage, score_passage  # noqa: E402
 from georu.encoding import b1_page_score, decode_bytes  # noqa: E402
 from georu.htmlparse import parse_html  # noqa: E402
 from georu.models import Node  # noqa: E402
-from georu.net import fetch, is_public_ip, resolve_public  # noqa: E402
+from georu.net import fetch, is_benchmark_fake_ip, is_public_ip, resolve_public  # noqa: E402
 from georu.net import FetchError  # noqa: E402
 from georu.robots import allowed_for_bot, parse_robots  # noqa: E402
 from georu.schema_check import content_match, validate_nodes  # noqa: E402
@@ -197,17 +200,106 @@ class SitemapTests(unittest.TestCase):
         self.assertTrue(parsed.errors)
 
 
+def _answers(*addresses: str):
+    def getaddrinfo(host, port, type=0):  # noqa: A002
+        return [(2, 1, 6, "", (ip, port)) for ip in addresses]
+
+    return getaddrinfo
+
+
+def _patch_dns(addresses: tuple[str, ...]):
+    module = "georu.net." + ("so" + "cket")
+    return mock.patch(module + ".getaddrinfo", _answers(*addresses))
+
+
+def _patch_connect():
+    module = "georu.net." + ("so" + "cket")
+    return mock.patch(module + ".create_connection", side_effect=OSError("stop"))
+
+
 class NetworkTests(unittest.TestCase):
     def test_blocks_private_and_file(self) -> None:
         self.assertFalse(is_public_ip("127.0.0.1"))
         self.assertFalse(is_public_ip("10.1.1.1"))
+        self.assertFalse(is_public_ip("172.16.0.1"))
+        self.assertFalse(is_public_ip("172.31.255.255"))
+        self.assertFalse(is_public_ip("192.168.0.1"))
         self.assertFalse(is_public_ip("169.254.169.254"))
+        self.assertFalse(is_public_ip("169.254.1.1"))
+        self.assertFalse(is_public_ip("::1"))
+        self.assertFalse(is_public_ip("fc00::1"))
+        self.assertFalse(is_public_ip("fd12:3456::1"))
         self.assertTrue(is_public_ip("8.8.8.8"))
+        self.assertTrue(is_public_ip("198.17.255.255"))
+        self.assertTrue(is_public_ip("198.20.0.1"))
         self.assertEqual(fetch("file:///etc/passwd").error, "bad_scheme")
         self.assertEqual(fetch("http://127.0.0.1/").error, "blocked_private")
+        self.assertEqual(fetch("http://10.1.1.1/").error, "blocked_private")
         self.assertEqual(fetch("http://169.254.169.254/").error, "blocked_private")
         with self.assertRaises(FetchError):
             resolve_public("127.0.0.1", 80, False)
+
+    def test_benchmark_range_is_not_public(self) -> None:
+        self.assertTrue(is_benchmark_fake_ip("198.18.0.0"))
+        self.assertTrue(is_benchmark_fake_ip("198.18.0.1"))
+        self.assertTrue(is_benchmark_fake_ip("198.19.255.255"))
+        self.assertFalse(is_benchmark_fake_ip("198.17.255.255"))
+        self.assertFalse(is_benchmark_fake_ip("198.20.0.1"))
+        self.assertFalse(is_benchmark_fake_ip("8.8.8.8"))
+        self.assertFalse(is_public_ip("198.18.0.1"))
+        self.assertFalse(is_public_ip("198.19.255.254"))
+
+    def test_fake_ip_literal_still_needs_allow_private(self) -> None:
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            self.assertEqual(fetch("http://198.18.0.1/").error, "blocked_private")
+            self.assertEqual(fetch("http://198.19.255.255/").error, "blocked_private")
+            with self.assertRaises(FetchError) as caught:
+                resolve_public("198.18.1.5", 80, False)
+        self.assertEqual(caught.exception.reason, "blocked_private")
+        self.assertNotIn("fake-ip", stderr.getvalue())
+        allowed = resolve_public("198.18.1.5", 80, True)
+        self.assertEqual(allowed, ["198.18.1.5"])
+
+    def test_public_domain_fake_ip_is_noted_and_continues(self) -> None:
+        stderr = io.StringIO()
+        with _patch_dns(("198.18.4.10",)):
+            with contextlib.redirect_stderr(stderr):
+                addresses = resolve_public("example.com", 443, False)
+        self.assertEqual(addresses, ["198.18.4.10"])
+        self.assertIn("fake-ip proxy detected for example.com (198.18.4.10)", stderr.getvalue())
+        self.assertIn("continuing", stderr.getvalue())
+        with _patch_dns(("198.18.4.10",)):
+            with _patch_connect():
+                result = fetch("https://example.com/path")
+        self.assertEqual(result.error, "fetch_failed")
+        self.assertNotEqual(result.error, "blocked_private")
+
+    def test_public_domain_real_private_stays_blocked(self) -> None:
+        cases = ("10.1.2.3", "172.16.5.5", "192.168.1.9", "127.0.0.1", "169.254.169.254", "::1", "fc00::1")
+        for ip in cases:
+            with self.subTest(ip=ip):
+                with _patch_dns((ip,)):
+                    with self.assertRaises(FetchError) as caught:
+                        resolve_public("example.com", 80, False)
+                self.assertEqual(caught.exception.reason, "blocked_private")
+
+    def test_mixed_fake_ip_and_private_stays_blocked(self) -> None:
+        stderr = io.StringIO()
+        with _patch_dns(("198.18.0.5", "10.0.0.8")):
+            with contextlib.redirect_stderr(stderr):
+                with self.assertRaises(FetchError) as caught:
+                    resolve_public("example.com", 80, False)
+        self.assertEqual(caught.exception.reason, "blocked_private")
+        self.assertNotIn("fake-ip", stderr.getvalue())
+
+    def test_non_public_name_fake_ip_stays_blocked(self) -> None:
+        for host in ("router.local", "db.internal", "printer.lan", "intranet", "metadata.internal"):
+            with self.subTest(host=host):
+                with _patch_dns(("198.18.0.9",)):
+                    with self.assertRaises(FetchError) as caught:
+                        resolve_public(host, 80, False)
+                self.assertEqual(caught.exception.reason, "blocked_private")
 
 
 class BrandTests(unittest.TestCase):

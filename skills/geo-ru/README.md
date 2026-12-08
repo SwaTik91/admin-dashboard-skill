@@ -2,7 +2,7 @@
 
 Скилл GEO-аудита русскоязычного сайта. В приоритете Яндекс и Алиса AI. Индекс показывает готовность к поиску и ответам ИИ, а не видимость.
 
-Версия скрипта `0.5.0`, правила `2026-12-08`. Авторы: Sharon Shalmiev and Miya · [shalmievsharon.ru](https://shalmievsharon.ru)
+Версия скрипта `0.5.1`, правила `2026-12-08`. Авторы: Sharon Shalmiev and Miya · [shalmievsharon.ru](https://shalmievsharon.ru)
 
 Репозиторий: [SwaTik91/sharon-skills](https://github.com/SwaTik91/sharon-skills). Лицензия MIT.
 
@@ -29,6 +29,8 @@ python3 scripts/selfcheck.py
 ```
 
 Отчёт появляется в `geo-ru-report/<хост>/<дата>/report.md`. Сайт только читается. Черновики правок лежат в `fixes/` и содержат `__ЗАПОЛНИТЬ__`: их не выкладывают, пока человек не заменит заглушки.
+
+`--allow-private` нужен для закрытого стенда и для цели, которая сама является адресом из частной сети, loopback, link-local, метаданных или диапазона `198.18.0.0/15`. Если публичный домен из-за fake-ip прокси (Clash, sing-box и похожие) разрешается в `198.18.0.0/15`, аудит идёт без этого флага: в stderr пишется заметка `fake-ip proxy detected`, и проверка продолжается. Адреса `10/8`, `172.16/12`, `192.168/16`, `127/8`, `169.254/16`, `::1`, `fc00::/7` по-прежнему закрыты.
 
 Как читать отчёт: [docs/how-to-read-report.md](docs/how-to-read-report.md). Методика: [docs/methodology.md](docs/methodology.md). Текст для агента: [SKILL.md](SKILL.md). Спецификация: [GEO-SKILL-SPEC.md](GEO-SKILL-SPEC.md).
 
