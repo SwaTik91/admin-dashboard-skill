@@ -8,7 +8,7 @@ from typing import Any, Callable
 from urllib.parse import urlsplit
 
 from georu import USER_AGENT
-from georu.access_check import build_access_block, indexnow_hint
+from georu.access_check import assess_indexnow, build_access_block
 from georu.brand import brand_queries, build_brand_blocks, detect_brand_names, fetch_wikidata
 from georu.cite import aggregate_cite, classify_page, compile_patterns, schema_types, score_page
 from georu.eeat import build_eeat_block
@@ -62,6 +62,7 @@ def run(
     brand_descriptor: str = "",
     evidence: dict[str, Any] | None = None,
     resume: bool = False,
+    indexnow_key: str = "",
 ) -> Path:
     rules = load_rules()
     weights = rules["weights"]
@@ -132,6 +133,15 @@ def run(
     missing_probe = _join(url, "/geo-ru-missing-%s" % host.replace(".", "")[:12])
     probe = fetcher.get(missing_probe)
     llms = fetcher.get(_join(url, "/llms.txt"))
+    llms_text = decode_bytes(llms.body or b"", llms.headers.get("content-type")).get("text") or ""
+    indexnow = assess_indexnow(
+        url,
+        robots_text=robots_text if robots_result.status == 200 else "",
+        llms_text=llms_text if llms.status == 200 else "",
+        pages=pages,
+        cli_key=indexnow_key,
+        fetch=fetcher.get,
+    )
     favicon = fetcher.get(_join(url, "/favicon.ico"), method="HEAD")
     favicon_ok = favicon.status == 200
 
@@ -199,7 +209,7 @@ def run(
         weights=weights,
         policy=policy,
         llms_status=llms.status,
-        indexnow_found=indexnow_hint(pages),
+        indexnow=indexnow,
         sitemap_notes=sitemap_notes,
         orphan_count=len(orphans),
         missing_inbound=len(missing_inbound),

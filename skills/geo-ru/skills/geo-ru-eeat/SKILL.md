@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: Sharon Shalmiev and Miya
   repository: https://github.com/SwaTik91/sharon-skills
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # geo-ru-eeat

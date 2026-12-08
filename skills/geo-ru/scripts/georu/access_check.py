@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import re
-from typing import Any
-from urllib.parse import urlsplit
+from dataclasses import dataclass, field
+from typing import Any, Callable
+from urllib.parse import urljoin, urlsplit
 
 from georu.models import Block, Finding, Page
 from georu.robots import Group, Robots, allowed_for_bot, parse_robots
@@ -259,7 +260,7 @@ def build_access_block(
     weights: dict[str, Any],
     policy: str,
     llms_status: int | None,
-    indexnow_found: bool,
+    indexnow: "IndexNowAssessment",
     sitemap_notes: list[str],
     orphan_count: int,
     missing_inbound: int,
@@ -321,22 +322,8 @@ def build_access_block(
                 effort="S",
             )
         )
-    a6 = 1.0 if indexnow_found else 0.0
-    a6_findings = []
-    if not indexnow_found:
-        a6_findings.append(
-            Finding(
-                code="GR-A6-INDEXNOW",
-                block="A",
-                check="A6",
-                title="Ключ IndexNow не обнаружен",
-                detail="На страницах нет ссылки на файл ключа. Скилл ничего не отправляет в IndexNow.",
-                why="IndexNow сообщает об изменившихся URL, но не гарантирует индексацию.",
-                source="https://yandex.ru/support/webmaster/ru/indexing-options/index-now.md",
-                effort="S",
-                severity="low",
-            )
-        )
+    a6 = indexnow.score
+    a6_findings = list(indexnow.findings)
     a7 = 1.0 if llms_status == 200 else 0.0
     a7_findings = []
     if llms_status != 200:
@@ -368,18 +355,191 @@ def build_access_block(
         make_check("A3", float(check_w["A3"]), a3, a3_summary, a3_findings),
         make_check("A4", float(check_w["A4"]), a4, "sitemap: %s URL" % len(entries), a4_findings),
         make_check("A5", float(check_w["A5"]), a5_score, "Алиса AI: %s" % state, a5_findings),
-        make_check("A6", float(check_w["A6"]), a6, "IndexNow", a6_findings),
+        make_check("A6", float(check_w["A6"]), a6, indexnow.summary, a6_findings, status=indexnow.status),
         make_check("A7", float(check_w["A7"]), a7, "llms.txt", a7_findings),
         a8,
     ]
     return Block("A", "Доступ ботов и политика индексации", float(weights["blocks"]["A"]), checks)
 
 
-_INDEXNOW = re.compile(r"indexnow", re.IGNORECASE)
+INDEXNOW_HELP = "https://yandex.ru/support/webmaster/ru/indexing-options/index-now.md"
+_KEY = re.compile(r"^[A-Za-z0-9]{32,128}$")
+_ABS_FILE = re.compile(r"https?://[^\s\"'<>]+/[A-Za-z0-9]{32,128}\.txt", re.IGNORECASE)
+_REL_FILE = re.compile(r"(?<![:\w])/[A-Za-z0-9]{32,128}\.txt", re.IGNORECASE)
+_KEY_LOCATION = re.compile(r"keyLocation=([^\s&\"'<>]+)", re.IGNORECASE)
+_META = re.compile(r"<meta\b[^>]*>", re.IGNORECASE)
+_META_CONTENT = re.compile(r"\bcontent\s*=\s*[\"']([^\"']+)[\"']", re.IGNORECASE)
+_TOKEN = re.compile(r"(?<![A-Za-z0-9])[A-Za-z0-9]{32,128}(?![A-Za-z0-9])")
+_MAX_PROBES = 5
 
 
-def indexnow_hint(pages: list[Page]) -> bool:
-    for page in pages:
-        if _INDEXNOW.search(page.html or ""):
-            return True
-    return False
+@dataclass
+class IndexNowAssessment:
+    score: float | None
+    summary: str
+    findings: list[Finding] = field(default_factory=list)
+    status: str | None = None
+
+
+def assess_indexnow(
+    origin: str,
+    *,
+    robots_text: str = "",
+    llms_text: str = "",
+    pages: list[Page] | None = None,
+    cli_key: str = "",
+    fetch: Callable[[str], Any] | None = None,
+) -> IndexNowAssessment:
+    """Ключ IndexNow — файл /<ключ>.txt в корне. Без ключа проверка не штрафует."""
+    probes = _indexnow_probes(origin, robots_text, llms_text, pages or [], cli_key)
+    if not probes or fetch is None:
+        return _indexnow_unknown()
+    verified = False
+    rejected = False
+    for url, expected in probes:
+        result = fetch(url)
+        if getattr(result, "error", None):
+            continue
+        if _indexnow_file_ok(result, expected):
+            verified = True
+            break
+        rejected = True
+    if verified:
+        return IndexNowAssessment(1.0, "IndexNow: файл ключа подтверждён")
+    if rejected:
+        return IndexNowAssessment(
+            0.0,
+            "IndexNow: файл ключа не подтверждён",
+            [
+                Finding(
+                    code="GR-A6-INDEXNOW",
+                    block="A",
+                    check="A6",
+                    title="Ключ IndexNow не подтверждён",
+                    detail="Ключ найден, но файл в корне не ответил 200 text/plain с тем же ключом. Скилл ничего не отправляет в IndexNow.",
+                    why="IndexNow сообщает об изменившихся URL, но не гарантирует индексацию.",
+                    source=INDEXNOW_HELP,
+                    effort="S",
+                    severity="low",
+                )
+            ],
+        )
+    return _indexnow_unknown()
+
+
+def _indexnow_unknown() -> IndexNowAssessment:
+    return IndexNowAssessment(
+        None,
+        "IndexNow: не удалось проверить автоматически",
+        [
+            Finding(
+                code="GR-A6-INDEXNOW",
+                block="A",
+                check="A6",
+                title="IndexNow не удалось проверить автоматически",
+                detail="не удалось проверить автоматически. Ключ не найден в robots.txt, llms.txt, meta или подсказках. Можно передать --indexnow-key. Скилл ничего не отправляет в IndexNow.",
+                why="Без ключа корень не перебирается. Отсутствие слова indexnow в HTML само по себе не штраф.",
+                source=INDEXNOW_HELP,
+                effort="S",
+                severity="info",
+            )
+        ],
+        status="unverified",
+    )
+
+
+def _indexnow_probes(
+    origin: str,
+    robots_text: str,
+    llms_text: str,
+    pages: list[Page],
+    cli_key: str,
+) -> list[tuple[str, str | None]]:
+    texts = [robots_text or "", llms_text or ""]
+    texts.extend(page.html or "" for page in pages)
+    found: list[tuple[str, str | None]] = []
+    key = (cli_key or "").strip()
+    if _KEY.match(key):
+        found.append((_key_url(origin, key), key))
+    for text in texts:
+        found.extend(_hints_from_text(origin, text))
+    unique: list[tuple[str, str | None]] = []
+    seen: set[str] = set()
+    for url, expected in found:
+        if not url or not _same_site(origin, url) or url in seen:
+            continue
+        seen.add(url)
+        unique.append((url, expected))
+        if len(unique) >= _MAX_PROBES:
+            break
+    return unique
+
+
+def _hints_from_text(origin: str, text: str) -> list[tuple[str, str | None]]:
+    hints: list[tuple[str, str | None]] = []
+    if not text:
+        return hints
+    for raw in _ABS_FILE.findall(text):
+        hints.append((raw, _key_from_url(raw)))
+    for raw in _REL_FILE.findall(text):
+        url = urljoin(_root(origin), raw)
+        hints.append((url, _key_from_url(url)))
+    for raw in _KEY_LOCATION.findall(text):
+        url = urljoin(_root(origin), raw)
+        hints.append((url, _key_from_url(url)))
+    for line in text.splitlines():
+        if "indexnow" not in line.casefold():
+            continue
+        for token in _TOKEN.findall(line):
+            if _KEY.match(token):
+                hints.append((_key_url(origin, token), token))
+    for tag in _META.findall(text):
+        if "indexnow" not in tag.casefold():
+            continue
+        content = _META_CONTENT.search(tag)
+        if not content:
+            continue
+        value = content.group(1).strip()
+        if _KEY.match(value):
+            hints.append((_key_url(origin, value), value))
+        elif value.startswith(("http://", "https://", "/")):
+            url = urljoin(_root(origin), value)
+            hints.append((url, _key_from_url(url)))
+    return hints
+
+
+def _indexnow_file_ok(result: Any, expected: str | None) -> bool:
+    if int(getattr(result, "status", 0) or 0) != 200:
+        return False
+    headers = {str(key).lower(): str(value) for key, value in (getattr(result, "headers", {}) or {}).items()}
+    if "text/plain" not in headers.get("content-type", "").lower():
+        return False
+    body = (getattr(result, "body", b"") or b"").decode("utf-8", errors="replace").lstrip("\ufeff").strip()
+    line = body.splitlines()[0].strip() if body else ""
+    if expected:
+        return line == expected
+    return bool(_KEY.match(line))
+
+
+def _root(origin: str) -> str:
+    parts = urlsplit(origin)
+    return "%s://%s/" % (parts.scheme or "https", parts.netloc)
+
+
+def _key_url(origin: str, key: str) -> str:
+    return urljoin(_root(origin), key + ".txt")
+
+
+def _key_from_url(url: str) -> str | None:
+    name = urlsplit(url).path.rsplit("/", 1)[-1]
+    if name.lower().endswith(".txt"):
+        stem = name[:-4]
+        if _KEY.match(stem):
+            return stem
+    return None
+
+
+def _same_site(origin: str, url: str) -> bool:
+    origin_host = (urlsplit(origin).hostname or "").lower().removeprefix("www.")
+    host = (urlsplit(url).hostname or "").lower().removeprefix("www.")
+    return bool(origin_host) and origin_host == host

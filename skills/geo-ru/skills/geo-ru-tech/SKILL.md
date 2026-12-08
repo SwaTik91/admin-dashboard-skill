@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: Sharon Shalmiev and Miya
   repository: https://github.com/SwaTik91/sharon-skills
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # geo-ru-tech
@@ -16,6 +16,6 @@ metadata:
 
 Цепочка редиректов сохраняется. Canonical сверяется и с запрошенным URL, и с конечным. Адрес в sitemap без слэша, который сервер ведёт на адрес со слэшем, а canonical остаётся без слэша, — расхождение.
 
-Заголовки безопасности и Cache-Control, og:image, мусорные параметры (utm, ysclid) отмечаются отдельно. Скрипт не меняет сервер: в fixes/server только черновик.
+Заголовки безопасности и Cache-Control, og:image, мусорные параметры (utm, ysclid) отмечаются отдельно. Content-Security-Policy-Report-Only даёт половину балла за этот заголовок: в находке GR-B6-HEADERS написано, что режим report-only, и что исполняемый Content-Security-Policy даёт оставшийся балл. Скрипт не меняет сервер: в fixes/server только черновик.
 
 Оркестратор: `../../SKILL.md`. Запуск: `python3 scripts/georu.py`.
