@@ -3,7 +3,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills format" src="https://img.shields.io/badge/format-Agent%20Skills-818cf8?style=flat-square"></a>
-  <a href="CHANGELOG.md"><img alt="Version 1.2.1" src="https://img.shields.io/badge/version-1.2.1-fbbf24?style=flat-square"></a>
+  <a href="CHANGELOG.md"><img alt="Version 1.2.2" src="https://img.shields.io/badge/version-1.2.2-fbbf24?style=flat-square"></a>
 </p>
 
 # Sharon Skills
@@ -19,7 +19,7 @@ Repository: [SwaTik91/sharon-skills](https://github.com/SwaTik91/sharon-skills).
 | Skill | Status | Install |
 | --- | --- | --- |
 | [admin-dashboard-design](skills/admin-dashboard-design/SKILL.md) | Ready | `npx skills add SwaTik91/sharon-skills --skill admin-dashboard-design` |
-| [geo-ru](skills/geo-ru/SKILL.md) | Ready, version 0.5.1 | `npx skills add SwaTik91/sharon-skills --skill geo-ru` |
+| [geo-ru](skills/geo-ru/SKILL.md) | Ready, version 0.5.2 | `npx skills add SwaTik91/sharon-skills --skill geo-ru` |
 
 ## admin-dashboard-design
 

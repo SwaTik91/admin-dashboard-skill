@@ -4,6 +4,13 @@ All notable changes to this project are documented here. Format based on [Keep a
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-08
+
+### Fixed
+- `geo-ru` 0.5.2: IndexNow is checked as a root key file (`/{key}.txt`, 200, `text/plain`, body equals the key) discovered from robots.txt, llms.txt, a meta tag, a key file link, `keyLocation`, or `--indexnow-key`. If the key cannot be discovered, GR-A6-INDEXNOW is an informational note («не удалось проверить автоматически») and does not lower the score. The word `indexnow` in HTML is not treated as the key.
+- GR-B6-HEADERS gives partial credit for `Content-Security-Policy-Report-Only` and says that switching the header to enforcing mode earns the rest.
+- GR-E3-STEP-COUNT compares HowTo steps with the numbered list that matches them. Several unrelated numbered lists are not a mismatch.
+
 ## [1.2.1] - 2026-12-08
 
 ### Fixed

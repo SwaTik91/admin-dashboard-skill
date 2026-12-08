@@ -169,15 +169,13 @@ def content_match(page: Page) -> tuple[float, list[Finding]]:
     findings: list[Finding] = []
     checked = 0
     matched = 0
-    visible_steps = 0
-    for node in page.nodes:
-        if node.type == "list" and node.ordered:
-            visible_steps = max(visible_steps, len(node.items))
+    step_texts: list[str] = []
     markup_steps = 0
     for node in nodes_of(page):
         kinds = types_of(node)
         if "HowToStep" in kinds:
             markup_steps += 1
+            step_texts.append(str(node.get("text") or node.get("name") or ""))
             checked += 1
             text = normalize_text(str(node.get("text") or "")).casefold()
             probe = text[:80]
@@ -204,14 +202,15 @@ def content_match(page: Page) -> tuple[float, list[Finding]]:
             name = normalize_text(str(node.get("name") or "")).casefold()
             if name and name in visible:
                 matched += 1
-    if markup_steps and visible_steps and markup_steps != visible_steps:
+    compared = _step_list_to_compare(page, step_texts, markup_steps)
+    if compared is not None and markup_steps and len(compared) != markup_steps:
         findings.append(
             Finding(
                 code="GR-E3-STEP-COUNT",
                 block="E",
                 check="E3",
                 title="Число шагов HowTo не совпадает с видимым списком",
-                detail="В разметке %s шагов, в видимом нумерованном списке %s." % (markup_steps, visible_steps),
+                detail="В разметке %s шагов, в ближайшем нумерованном списке %s." % (markup_steps, len(compared)),
                 why="Расхождение шагов ломает машинный разбор последовательности.",
                 source="https://developers.google.com/search/docs/appearance/structured-data/how-to",
                 effort="M",
@@ -224,6 +223,44 @@ def content_match(page: Page) -> tuple[float, list[Finding]]:
     if checked == 0:
         return 1.0, findings
     return matched / checked, findings
+
+
+def _ordered_lists(page: Page) -> list[list[str]]:
+    return [list(node.items) for node in page.nodes if node.type == "list" and node.ordered and node.items]
+
+
+def _list_overlap(steps: list[str], items: list[str]) -> int:
+    blob = " ".join(normalize_text(item).casefold() for item in items)
+    hits = 0
+    for step in steps:
+        probe = normalize_text(step).casefold()[:80]
+        if probe and probe in blob:
+            hits += 1
+    return hits
+
+
+def _step_list_to_compare(page: Page, steps: list[str], markup_steps: int) -> list[str] | None:
+    """Список шагов, а не самый длинный нумерованный список на странице.
+
+    Несколько списков без совпадения по тексту или числу пунктов не сравниваются.
+    """
+    lists = _ordered_lists(page)
+    if not lists or not markup_steps:
+        return None
+    if len(lists) == 1:
+        return lists[0]
+    overlaps = [_list_overlap(steps, items) for items in lists]
+    best = max(overlaps)
+    if best > 0:
+        winners = [items for items, score in zip(lists, overlaps) if score == best]
+        counts = {len(items) for items in winners}
+        if len(counts) == 1:
+            return winners[0]
+        return None
+    same_count = [items for items in lists if len(items) == markup_steps]
+    if same_count:
+        return same_count[0]
+    return None
 
 
 def breadcrumb_ok(page: Page) -> tuple[float, list[str]]:

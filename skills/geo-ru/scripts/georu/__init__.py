@@ -4,7 +4,7 @@
 Сеть — хост аудита, список профилей и API Wikidata / MediaWiki.
 """
 
-__version__ = "0.5.1"
+__version__ = "0.5.2"
 RULES_VERSION = "2026-12-08"
 USER_AGENT = (
     "geo-ru-audit/"

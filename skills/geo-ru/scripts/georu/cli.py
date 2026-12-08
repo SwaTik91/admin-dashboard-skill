@@ -33,6 +33,7 @@ def main(argv: list[str] | None = None) -> int:
         command.add_argument("--brand", action="append", default=[])
         command.add_argument("--descriptor", default="")
         command.add_argument("--evidence", type=Path)
+        command.add_argument("--indexnow-key", default="", help="ключ IndexNow, если он не указан на сайте")
 
     for name in ("audit", "quick", "crawl", "access", "cite", "schema"):
         add_common(sub.add_parser(name))
@@ -124,6 +125,7 @@ def main(argv: list[str] | None = None) -> int:
         brand_descriptor=args.descriptor,
         evidence=evidence,
         resume=args.resume,
+        indexnow_key=getattr(args, "indexnow_key", "") or "",
     )
     print(directory / "report.md")
     return 0

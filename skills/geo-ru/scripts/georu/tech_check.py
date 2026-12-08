@@ -18,6 +18,44 @@ def _html_pages(pages: list[Page]) -> list[Page]:
     return [page for page in pages if page.status == 200 and "html" in page.headers.get("content-type", "text/html")]
 
 
+def _security_header_gap(pages: list[Page]) -> tuple[float, str]:
+    """Полный заголовок стоит 0,12. CSP только в report-only — половина этого."""
+    full = 0.12
+    checked = ("strict-transport-security", "x-content-type-options", "x-frame-options", "referrer-policy")
+    gap = 0.0
+    missing: list[str] = []
+    report_only = False
+    for page in pages[:1]:
+        headers = page.headers
+        enforcing = headers.get("content-security-policy", "")
+        for header in checked:
+            if header in headers:
+                continue
+            if header == "x-frame-options" and "frame-ancestors" in enforcing:
+                continue
+            gap += full
+            missing.append(header)
+        if enforcing:
+            continue
+        if "content-security-policy-report-only" in headers:
+            gap += full / 2
+            report_only = True
+        else:
+            gap += full
+            missing.append("content-security-policy")
+    parts: list[str] = []
+    if missing:
+        parts.append("На ответе не хватает заголовков: %s." % ", ".join(missing))
+    if report_only:
+        parts.append(
+            "Content-Security-Policy задан только в режиме report-only. "
+            "Переключение на исполняемый заголовок Content-Security-Policy (enforcing) даёт оставшийся балл."
+        )
+    if not parts:
+        parts.append("Заголовки безопасности на месте.")
+    return gap, " ".join(parts)
+
+
 def build_tech_block(pages: list[Page], weights: dict[str, Any], favicon_ok: bool | None) -> Block:
     check_w = weights["checks"]["B"]
     html_pages = _html_pages(pages)
@@ -171,27 +209,22 @@ def build_tech_block(pages: list[Page], weights: dict[str, Any], favicon_ok: boo
             b5 = 0.7
         else:
             b5 = 0.4
-    security_missing = 0
-    checked_headers = ("strict-transport-security", "x-content-type-options", "x-frame-options", "content-security-policy", "referrer-policy")
-    for page in html_pages[:1] or pages[:1]:
-        for header in checked_headers:
-            if header not in page.headers and not (header == "x-frame-options" and "frame-ancestors" in page.headers.get("content-security-policy", "")):
-                security_missing += 1
+    header_gap, header_detail = _security_header_gap(html_pages[:1] or pages[:1])
     cert_bad = [page for page in pages if page.cert_days_left is not None and page.cert_days_left < 14]
     b6 = 1.0
     b6_findings = []
     if pages and str(pages[0].final_url).startswith("https"):
-        b6 -= min(0.7, security_missing * 0.12)
+        b6 -= min(0.7, header_gap)
     if cert_bad:
         b6 = min(b6, 0.4)
-    if security_missing:
+    if header_gap:
         b6_findings.append(
             Finding(
                 code="GR-B6-HEADERS",
                 block="B",
                 check="B6",
                 title="Нет части заголовков безопасности",
-                detail="На ответе не хватает заголовков вроде HSTS, X-Content-Type-Options, защиты от встраивания или Referrer-Policy.",
+                detail=header_detail,
                 why="Прямая связь с видимостью в ИИ не доказана. Заголовки нужны для доверия к ответу.",
                 source="https://developer.mozilla.org/docs/Web/HTTP/Headers",
                 effort="S",

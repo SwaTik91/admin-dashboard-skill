@@ -9,12 +9,13 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from georu.access_check import a1_score  # noqa: E402
+from georu.access_check import a1_score, assess_indexnow, build_access_block  # noqa: E402
 from georu.brand import collision_from_entities, names_close, serp_collision  # noqa: E402
 from georu.cite import compile_patterns, score_page  # noqa: E402
 from georu.cite import Passage, score_passage  # noqa: E402
@@ -25,6 +26,7 @@ from georu.net import fetch, is_benchmark_fake_ip, is_public_ip, resolve_public 
 from georu.net import FetchError  # noqa: E402
 from georu.robots import allowed_for_bot, parse_robots  # noqa: E402
 from georu.schema_check import content_match, validate_nodes  # noqa: E402
+from georu.score import score_block  # noqa: E402
 from georu.sitemap import gunzip_limited, parse_sitemap  # noqa: E402
 from georu.tech_check import build_tech_block  # noqa: E402
 from georu.util import load_yaml  # noqa: E402
@@ -39,6 +41,20 @@ def _patterns():
 
 def _weights():
     return load_yaml("weights.yaml")
+
+
+def _html_page(html: str, headers: dict[str, str] | None = None):
+    base = {"content-type": "text/html; charset=utf-8"}
+    if headers:
+        base.update(headers)
+    return parse_html("https://example.com/", "https://example.com/", 200, base, html.encode("utf-8"))
+
+
+KEY = "d56d8c99204d9d9446311bfadead160f"
+
+
+def _plain(status: int, body: str, content_type: str = "text/plain; charset=utf-8"):
+    return SimpleNamespace(status=status, headers={"content-type": content_type}, body=body.encode("utf-8"), error=None)
 
 
 class EncodingTests(unittest.TestCase):
@@ -144,6 +160,113 @@ class CiteTests(unittest.TestCase):
         self.assertEqual(a["score"], b["score"])
 
 
+class IndexNowTests(unittest.TestCase):
+    def test_missing_key_is_informational(self) -> None:
+        called = []
+
+        def fetch(url: str):
+            called.append(url)
+            return _plain(200, KEY)
+
+        result = assess_indexnow(
+            "https://example.com/",
+            robots_text="User-agent: *\nAllow: /\n",
+            llms_text="# Сайт\n",
+            pages=[_html_page("<html><body><p>На странице нет ключа.</p></body></html>")],
+            fetch=fetch,
+        )
+        self.assertEqual(called, [])
+        self.assertIsNone(result.score)
+        self.assertEqual(result.status, "unverified")
+        self.assertEqual(result.findings[0].severity, "info")
+        self.assertIn("не удалось проверить автоматически", result.findings[0].detail)
+        unknown = _access_block(result)
+        failed = _access_block(
+            assess_indexnow(
+                "https://example.com/",
+                cli_key=KEY,
+                fetch=lambda url: _plain(404, "no"),
+            )
+        )
+        score_block(unknown)
+        score_block(failed)
+        a6 = next(item for item in unknown.checks if item.id == "A6")
+        self.assertEqual(a6.status, "unverified")
+        self.assertGreater(unknown.score, failed.score)
+
+    def test_root_key_file_from_robots_or_flag(self) -> None:
+        robots = "User-agent: *\nAllow: /\n# https://example.com/%s.txt\n" % KEY
+
+        def fetch(url: str):
+            self.assertEqual(url, "https://example.com/%s.txt" % KEY)
+            return _plain(200, KEY + "\n")
+
+        from_robots = assess_indexnow("https://example.com/page", robots_text=robots, fetch=fetch)
+        self.assertEqual(from_robots.score, 1.0)
+        self.assertEqual(from_robots.findings, [])
+        from_flag = assess_indexnow("https://example.com/", cli_key=KEY, fetch=fetch)
+        self.assertEqual(from_flag.score, 1.0)
+        meta = "<html><head><meta name='indexnow' content='%s'></head><body></body></html>" % KEY
+        from_meta = assess_indexnow("https://example.com/", pages=[_html_page(meta)], fetch=fetch)
+        self.assertEqual(from_meta.score, 1.0)
+
+    def test_declared_key_with_wrong_file_is_a_penalty(self) -> None:
+        result = assess_indexnow(
+            "https://example.com/",
+            llms_text="IndexNow: https://example.com/%s.txt\n" % KEY,
+            fetch=lambda url: _plain(200, "other-key", "text/html"),
+        )
+        self.assertEqual(result.score, 0.0)
+        self.assertEqual(result.findings[0].code, "GR-A6-INDEXNOW")
+        self.assertEqual(result.findings[0].severity, "low")
+
+
+class HeaderTests(unittest.TestCase):
+    def _b6(self, extra: dict[str, str]):
+        headers = {
+            "strict-transport-security": "max-age=31536000",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "SAMEORIGIN",
+            "referrer-policy": "strict-origin-when-cross-origin",
+        }
+        headers.update(extra)
+        page = _html_page("<html><body><p>текст</p></body></html>", headers)
+        block = build_tech_block([page], _weights(), True)
+        check = next(item for item in block.checks if item.id == "B6")
+        findings = [item for item in block.findings if item.code == "GR-B6-HEADERS"]
+        return check, findings
+
+    def test_report_only_csp_gets_partial_credit(self) -> None:
+        full, full_findings = self._b6({"content-security-policy": "default-src 'self'"})
+        report, report_findings = self._b6({"content-security-policy-report-only": "default-src 'self'"})
+        missing, _missing_findings = self._b6({})
+        self.assertEqual(full.score, 1.0)
+        self.assertEqual(full_findings, [])
+        self.assertGreater(report.score, missing.score)
+        self.assertLess(report.score, full.score)
+        self.assertIn("report-only", report_findings[0].detail)
+        self.assertIn("enforcing", report_findings[0].detail)
+
+
+def _access_block(indexnow):
+    robots = parse_robots("User-agent: *\nAllow: /\n")
+    return build_access_block(
+        robots_status=200,
+        robots_type="text/plain",
+        robots_body=b"User-agent: *\nAllow: /\n",
+        robots=robots,
+        bots=[],
+        entries=[],
+        weights=_weights(),
+        policy="visible",
+        llms_status=200,
+        indexnow=indexnow,
+        sitemap_notes=[],
+        orphan_count=0,
+        missing_inbound=0,
+    )
+
+
 class SchemaTests(unittest.TestCase):
     def test_howto_step_name_and_count(self) -> None:
         html = """<!DOCTYPE html><html lang="ru"><head><title>Гайд</title>
@@ -167,6 +290,49 @@ class SchemaTests(unittest.TestCase):
         self.assertFalse(any("HowTo" in item.title and "снят" in item.title for item in findings))
         _match, matched = content_match(page)
         self.assertTrue(any(item.code == "GR-E3-STEP-COUNT" and item.severity == "medium" for item in matched))
+
+    def test_step_count_uses_matching_list_not_the_longest(self) -> None:
+        html = """<!DOCTYPE html><html lang="ru"><head><title>Гайд</title>
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Как сложить","step":[
+        {"@type":"HowToStep","name":"Сложить числа","text":"Сложить два числа на калькуляторе"},
+        {"@type":"HowToStep","name":"Проверить итог","text":"Сверить сумму со справкой"}]}
+        </script></head><body><h1>Как сложить</h1>
+        <ol><li>Сложить два числа на калькуляторе</li><li>Сверить сумму со справкой</li></ol>
+        <ol><li>Оглавление</li><li>Ещё пункт</li><li>И ещё</li><li>Длинный список</li><li>Пятый</li></ol>
+        </body></html>"""
+        page = _html_page(html)
+        _match, matched = content_match(page)
+        self.assertFalse(any(item.code == "GR-E3-STEP-COUNT" for item in matched))
+
+    def test_step_count_skips_when_lists_do_not_match(self) -> None:
+        html = """<!DOCTYPE html><html lang="ru"><head><title>Гайд</title>
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Как сложить","step":[
+        {"@type":"HowToStep","name":"Сложить числа","text":"Сложить два числа на калькуляторе"},
+        {"@type":"HowToStep","name":"Проверить итог","text":"Сверить сумму со справкой"},
+        {"@type":"HowToStep","name":"Записать","text":"Записать ответ в бланк"}]}
+        </script></head><body><h1>Как сложить</h1>
+        <ol><li>Первый пункт оглавления</li><li>Второй</li><li>Третий</li><li>Четвертый</li></ol>
+        <ol><li>Заметка</li><li>Ещё заметка</li><li>Третья</li><li>Четвертая</li><li>Пятая</li><li>Шестая</li></ol>
+        </body></html>"""
+        page = _html_page(html)
+        _match, matched = content_match(page)
+        self.assertFalse(any(item.code == "GR-E3-STEP-COUNT" for item in matched))
+
+    def test_step_count_flags_the_list_that_matches_the_steps(self) -> None:
+        html = """<!DOCTYPE html><html lang="ru"><head><title>Гайд</title>
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Как сложить","step":[
+        {"@type":"HowToStep","name":"Сложить числа","text":"Сложить два числа на калькуляторе"},
+        {"@type":"HowToStep","name":"Проверить итог","text":"Сверить сумму со справкой"}]}
+        </script></head><body><h1>Как сложить</h1>
+        <ol><li>Сложить два числа на калькуляторе</li></ol>
+        <ol><li>Оглавление</li><li>Ещё пункт</li><li>И ещё</li><li>Длинный список</li><li>Пятый</li></ol>
+        </body></html>"""
+        page = _html_page(html)
+        _match, matched = content_match(page)
+        finding = next(item for item in matched if item.code == "GR-E3-STEP-COUNT")
+        self.assertIn("2", finding.detail)
+        self.assertIn("1", finding.detail)
+        self.assertNotIn("5", finding.detail)
 
 
 class SitemapTests(unittest.TestCase):
