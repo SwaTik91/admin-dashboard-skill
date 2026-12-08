@@ -1,0 +1,35 @@
+# Статусы типов. HowTo не штрафуется. FAQPage не обещает расширенный результат Google.
+types:
+  - type: HowTo
+    status: keep
+    google_rich_result: retired
+    note: 'Расширенный результат Google отключён. Разметка валидна и помогает разобрать шаги.'
+    source: 'https://developers.google.com/search/blog/2023/08/howto-faq-changes'
+    checked_at: '2026-12-08'
+  - type: FAQPage
+    status: keep
+    google_rich_result: limited
+    note: 'Расширенный результат Google для обычных сайтов не ожидается. QAPage — отдельный тип для страницы с одним вопросом.'
+    source: 'https://yandex.ru/support/webmaster/ru/supported-schemas/q-and-a.md'
+    checked_at: '2026-12-08'
+  - type: QAPage
+    status: keep
+    google_rich_result: limited
+    note: 'Яндекс использует QAPage для мобильной выдачи: один вопрос на страницу.'
+    source: 'https://yandex.ru/support/webmaster/ru/supported-schemas/q-and-a.md'
+    checked_at: '2026-12-08'
+  - type: BreadcrumbList
+    status: keep
+    note: 'Нужны name, url и числовой position. Домен совпадает с доменом страницы.'
+    source: 'https://yandex.ru/support/webmaster/ru/supported-schemas/navigation-links.md'
+    checked_at: '2026-12-08'
+  - type: Article
+    status: keep
+    note: 'Обязательны headline, datePublished и author.'
+    source: 'https://schema.org/Article'
+    checked_at: '2026-12-08'
+  - type: Organization
+    status: keep
+    note: 'На главной вместе с WebSite и устойчивым @id.'
+    source: 'https://schema.org/Organization'
+    checked_at: '2026-12-08'

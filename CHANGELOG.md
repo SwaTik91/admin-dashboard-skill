@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Format based on [Keep a Changelog](https://keepachangelog.com/), versions follow [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- `geo-ru` 0.5.0: installable skill for a Russian-language GEO audit (Yandex and Alice AI first). `SKILL.md`, block sub-skills, stdlib auditor `scripts/georu.py`, offline tests, and `selfcheck`.
+- Root catalog lists both skills. Install with `npx skills add SwaTik91/sharon-skills --skill geo-ru` or `--skill admin-dashboard-design`.
+
 ## [1.1.0] - 2026-12-08
 
 ### Changed

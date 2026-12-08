@@ -19,7 +19,7 @@
 | Скилл | Статус | Установка |
 | --- | --- | --- |
 | [admin-dashboard-design](skills/admin-dashboard-design/SKILL.md) | Готов | `npx skills add SwaTik91/sharon-skills --skill admin-dashboard-design` |
-| [geo-ru](skills/geo-ru/README.md) | Спецификация, в работе | Ставить нечего: нет кода и нет `SKILL.md` |
+| [geo-ru](skills/geo-ru/SKILL.md) | Готов, версия 0.5.0 | `npx skills add SwaTik91/sharon-skills --skill geo-ru` |
 
 ## admin-dashboard-design
 
@@ -35,7 +35,7 @@
 npx skills add SwaTik91/sharon-skills --skill admin-dashboard-design
 ```
 
-Пока в репозитории один каталог с `SKILL.md`, та же установка без `--skill` выбирает `admin-dashboard-design`. Старое имя репозитория GitHub перенаправляет на это:
+В каталоге два скилла с `SKILL.md`, поэтому установка без `--skill` показывает оба и просит выбрать. Старое имя репозитория GitHub перенаправляет сюда:
 
 ```bash
 npx skills add SwaTik91/admin-dashboard-skill
@@ -59,7 +59,13 @@ curl -fsSL https://raw.githubusercontent.com/SwaTik91/sharon-skills/main/install
 
 ## geo-ru
 
-Черновик спецификации будущего скилла для GEO-аудита русскоязычных сайтов. В приоритете Яндекс и Алиса AI. Кода и `SKILL.md` нет, установщик этот каталог не видит. Описание: [`skills/geo-ru/README.md`](skills/geo-ru/README.md), текст: [`GEO-SKILL-SPEC.md`](skills/geo-ru/GEO-SKILL-SPEC.md).
+Скилл проверяет русскоязычный сайт: готов ли он к поиску и к ответам ИИ. В приоритете Яндекс и Алиса AI. Индекс — это готовность, не видимость. Правила: [`SKILL.md`](skills/geo-ru/SKILL.md). Как запускать скрипт: [`skills/geo-ru/README.md`](skills/geo-ru/README.md). Спецификация: [`GEO-SKILL-SPEC.md`](skills/geo-ru/GEO-SKILL-SPEC.md).
+
+```bash
+npx skills add SwaTik91/sharon-skills --skill geo-ru
+```
+
+`install.sh` по-прежнему копирует только `admin-dashboard-design`. Для geo-ru отдельного установщика нет: каталог копируют после `git clone` или ставят командой выше.
 
 ## Структура
 
@@ -67,7 +73,7 @@ curl -fsSL https://raw.githubusercontent.com/SwaTik91/sharon-skills/main/install
 sharon-skills/
 ├── skills/
 │   ├── admin-dashboard-design/     # SKILL.md и references, ставится
-│   └── geo-ru/                     # спецификация, без SKILL.md
+│   └── geo-ru/                     # SKILL.md, скрипты и методика, ставится
 ├── assets/
 ├── install.sh
 ├── README.md · README.en.md

@@ -1,0 +1,15 @@
+{
+  "note": "Фикстура теста. На живом Wikidata 8 декабря 2026 такой организации не было.",
+  "entities": [
+    {
+      "label": "SharonAI",
+      "description": "NASDAQ:SHAZ",
+      "company": true,
+      "ticker": "NASDAQ:SHAZ",
+      "website": "https://sharonai.example"
+    }
+  ],
+  "serp": [
+    {"url": "https://sharonai.example/about", "title": "SharonAI"}
+  ]
+}

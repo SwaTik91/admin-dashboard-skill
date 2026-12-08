@@ -19,7 +19,7 @@ Repository: [SwaTik91/sharon-skills](https://github.com/SwaTik91/sharon-skills).
 | Skill | Status | Install |
 | --- | --- | --- |
 | [admin-dashboard-design](skills/admin-dashboard-design/SKILL.md) | Ready | `npx skills add SwaTik91/sharon-skills --skill admin-dashboard-design` |
-| [geo-ru](skills/geo-ru/README.md) | Specification, in progress | Nothing to install: no code and no `SKILL.md` |
+| [geo-ru](skills/geo-ru/SKILL.md) | Ready, version 0.5.0 | `npx skills add SwaTik91/sharon-skills --skill geo-ru` |
 
 ## admin-dashboard-design
 
@@ -35,7 +35,7 @@ Requires Node.js 22.20+.
 npx skills add SwaTik91/sharon-skills --skill admin-dashboard-design
 ```
 
-While this repository has a single directory with a `SKILL.md`, the same install without `--skill` selects `admin-dashboard-design`. GitHub redirects the previous repository name:
+The catalog now has two directories with a `SKILL.md`, so an install without `--skill` lists both and asks which one to add. GitHub redirects the previous repository name:
 
 ```bash
 npx skills add SwaTik91/admin-dashboard-skill
@@ -59,7 +59,13 @@ The script copies only the `admin-dashboard-design` folder. Manually, unpack [`a
 
 ## geo-ru
 
-Draft specification for a future skill that audits Russian-language sites for GEO. Yandex and Alice AI come first. There is no code and no `SKILL.md`, so the installer does not see this directory. Notes: [`skills/geo-ru/README.md`](skills/geo-ru/README.md). Text: [`GEO-SKILL-SPEC.md`](skills/geo-ru/GEO-SKILL-SPEC.md).
+Audits a Russian-language site for readiness to search and AI answers. Yandex and Alice AI come first. The index is readiness, not visibility. The skill text is Russian: [`SKILL.md`](skills/geo-ru/SKILL.md). Usage: [`skills/geo-ru/README.md`](skills/geo-ru/README.md). Specification: [`GEO-SKILL-SPEC.md`](skills/geo-ru/GEO-SKILL-SPEC.md).
+
+```bash
+npx skills add SwaTik91/sharon-skills --skill geo-ru
+```
+
+`install.sh` still copies only `admin-dashboard-design`. geo-ru has no pipe-to-shell installer: clone the repository and copy the folder, or use the command above.
 
 ## Layout
 
@@ -67,7 +73,7 @@ Draft specification for a future skill that audits Russian-language sites for GE
 sharon-skills/
 ├── skills/
 │   ├── admin-dashboard-design/     # SKILL.md and references, installable
-│   └── geo-ru/                     # specification, no SKILL.md
+│   └── geo-ru/                     # SKILL.md, scripts and method, installable
 ├── assets/
 ├── install.sh
 ├── README.md · README.en.md
