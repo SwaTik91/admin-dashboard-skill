@@ -1,0 +1,193 @@
+# Реестр ботов. Поля source и checked_at обязательны.
+# in_score: участвует ли бот в оценке A3. fallback: yandex_then_star, exact_only, star.
+bots:
+  - name: YandexBot
+    vendor: Yandex
+    purpose: search
+    honors_robots: 'yes'
+    honors_star: 'yes'
+    fallback: yandex_then_star
+    importance: 3
+    in_score: true
+    source: 'https://yandex.ru/support/webmaster/ru/robot-workings/check-yandex-robots.md'
+    checked_at: '2026-12-08'
+  - name: YandexImages
+    vendor: Yandex
+    purpose: search
+    honors_robots: 'yes'
+    honors_star: 'yes'
+    fallback: yandex_then_star
+    importance: 2
+    in_score: false
+    source: 'https://yandex.ru/support/webmaster/ru/robot-workings/check-yandex-robots.md'
+    checked_at: '2026-12-08'
+  - name: YandexAdditional
+    vendor: Yandex
+    purpose: answer
+    honors_robots: 'yes'
+    honors_star: 'no'
+    fallback: exact_only
+    importance: 3
+    in_score: true
+    source: 'https://yandex.ru/support/webmaster/ru/robot-workings/check-yandex-robots.md'
+    checked_at: '2026-12-08'
+  - name: YandexAdditionalBot
+    vendor: Yandex
+    purpose: answer
+    honors_robots: 'yes'
+    honors_star: 'no'
+    fallback: exact_only
+    importance: 3
+    in_score: true
+    source: 'https://yandex.ru/support/webmaster/ru/robot-workings/check-yandex-robots.md'
+    checked_at: '2026-12-08'
+  - name: YandexFavicons
+    vendor: Yandex
+    purpose: favicon
+    honors_robots: 'no'
+    honors_star: 'no'
+    fallback: exact_only
+    importance: 1
+    in_score: false
+    source: 'https://yandex.ru/support/webmaster/ru/robot-workings/check-yandex-robots.md'
+    checked_at: '2026-12-08'
+  - name: Googlebot
+    vendor: Google
+    purpose: search
+    honors_robots: 'yes'
+    honors_star: 'yes'
+    fallback: star
+    importance: 3
+    in_score: true
+    source: 'https://developers.google.com/search/docs/crawling-indexing/googlebot'
+    checked_at: '2026-12-08'
+  - name: Google-Extended
+    vendor: Google
+    purpose: training
+    honors_robots: 'yes'
+    honors_star: 'yes'
+    fallback: star
+    importance: 2
+    in_score: true
+    source: 'https://developers.google.com/crawling/docs/google-extended'
+    checked_at: '2026-12-08'
+  - name: OAI-SearchBot
+    vendor: OpenAI
+    purpose: search
+    honors_robots: 'yes'
+    honors_star: 'yes'
+    fallback: star
+    importance: 3
+    in_score: true
+    source: 'https://developers.openai.com/api/docs/bots'
+    checked_at: '2026-12-08'
+  - name: GPTBot
+    vendor: OpenAI
+    purpose: training
+    honors_robots: 'yes'
+    honors_star: 'yes'
+    fallback: star
+    importance: 2
+    in_score: true
+    source: 'https://developers.openai.com/api/docs/bots'
+    checked_at: '2026-12-08'
+  - name: ChatGPT-User
+    vendor: OpenAI
+    purpose: user_fetch
+    honors_robots: partial
+    honors_star: partial
+    fallback: star
+    importance: 1
+    in_score: true
+    source: 'https://developers.openai.com/api/docs/bots'
+    checked_at: '2026-12-08'
+  - name: PerplexityBot
+    vendor: Perplexity
+    purpose: search
+    honors_robots: 'yes'
+    honors_star: 'yes'
+    fallback: star
+    importance: 2
+    in_score: true
+    source: 'https://docs.perplexity.ai/docs/resources/perplexity-crawlers'
+    checked_at: '2026-12-08'
+  - name: Perplexity-User
+    vendor: Perplexity
+    purpose: user_fetch
+    honors_robots: 'no'
+    honors_star: 'no'
+    fallback: exact_only
+    importance: 1
+    in_score: true
+    source: 'https://docs.perplexity.ai/docs/resources/perplexity-crawlers'
+    checked_at: '2026-12-08'
+  - name: bingbot
+    vendor: Microsoft
+    purpose: search
+    honors_robots: 'yes'
+    honors_star: 'yes'
+    fallback: star
+    importance: 1
+    in_score: false
+    source: 'https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0'
+    checked_at: '2026-12-08'
+  - name: Applebot
+    vendor: Apple
+    purpose: search
+    honors_robots: 'yes'
+    honors_star: 'yes'
+    fallback: star
+    importance: 1
+    in_score: false
+    source: 'https://support.apple.com/en-us/119829'
+    checked_at: '2026-12-08'
+  - name: Applebot-Extended
+    vendor: Apple
+    purpose: training
+    honors_robots: 'yes'
+    honors_star: 'yes'
+    fallback: star
+    importance: 1
+    in_score: false
+    source: 'https://support.apple.com/en-us/119829'
+    checked_at: '2026-12-08'
+  - name: ClaudeBot
+    vendor: Anthropic
+    purpose: training
+    honors_robots: 'yes'
+    honors_star: 'yes'
+    fallback: star
+    importance: 1
+    in_score: false
+    source: 'https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler'
+    checked_at: '2026-12-08'
+  - name: anthropic-ai
+    vendor: Anthropic
+    purpose: training
+    honors_robots: 'yes'
+    honors_star: 'yes'
+    fallback: star
+    importance: 1
+    in_score: false
+    source: 'https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler'
+    checked_at: '2026-12-08'
+  - name: Claude-User
+    vendor: Anthropic
+    purpose: user_fetch
+    honors_robots: partial
+    honors_star: partial
+    fallback: star
+    importance: 1
+    in_score: false
+    source: 'https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler'
+    checked_at: '2026-12-08'
+  - name: CCBot
+    vendor: CommonCrawl
+    purpose: training
+    honors_robots: 'yes'
+    honors_star: 'yes'
+    fallback: star
+    importance: 1
+    in_score: false
+    source: 'https://commoncrawl.org/ccbot'
+    checked_at: '2026-12-08'

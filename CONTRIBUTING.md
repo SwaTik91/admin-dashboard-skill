@@ -2,7 +2,7 @@
 
 Thanks for helping improve **Sharon Skills**. Ideas, fixes and real-world feedback are welcome.
 
-Installable skills live in `skills/<name>/` and need a `SKILL.md`. `skills/geo-ru/` is a draft specification only: do not add `SKILL.md` there until the skill is meant to be installed.
+Installable skills live in `skills/<name>/` and need a `SKILL.md`. Both `admin-dashboard-design` and `geo-ru` are installable. The geo-ru skill, its checks and its docs are written in Russian. Do not add a pipe-to-shell installer for geo-ru.
 
 ## Ways to help
 

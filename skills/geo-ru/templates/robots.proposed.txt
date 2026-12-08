@@ -1,0 +1,24 @@
+# Черновик, создан geo-ru. Проверьте перед выкладкой.
+# Запреты из группы * продублированы для роботов, которые звезду не читают.
+
+User-agent: *
+Allow: /
+Disallow: /office/
+Disallow: /chat
+
+User-agent: Yandex
+Allow: /
+Disallow: /office/
+Disallow: /chat
+
+User-agent: YandexAdditional
+Allow: /
+Disallow: /office/
+Disallow: /chat
+
+User-agent: YandexAdditionalBot
+Allow: /
+Disallow: /office/
+Disallow: /chat
+
+Sitemap: __ЗАПОЛНИТЬ__

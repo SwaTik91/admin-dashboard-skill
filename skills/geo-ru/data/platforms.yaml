@@ -1,0 +1,214 @@
+platforms:
+  - id: telegram
+    title: Telegram
+    domains:
+      - t.me
+      - telegram.me
+    kind: channel
+    relevance_by_site_type:
+      guides: 1
+      media: 1
+      saas: 1
+      shop: 1
+      local: 1
+      company: 1
+    method: public_preview
+    bot_friendly: partial
+  - id: vk
+    title: VK
+    domains:
+      - vk.com
+      - vk.ru
+    kind: community
+    relevance_by_site_type:
+      guides: 1
+      media: 1
+      saas: 1
+      shop: 1
+      local: 1
+      company: 1
+    method: public_page
+    bot_friendly: no
+  - id: dzen
+    title: Dzen
+    domains:
+      - dzen.ru
+    kind: channel
+    relevance_by_site_type:
+      guides: 1
+      media: 1
+      saas: 1
+      shop: 0
+      local: 0
+      company: 1
+    method: public_page
+    bot_friendly: no
+  - id: max
+    title: MAX
+    domains:
+      - max.ru
+    kind: channel
+    relevance_by_site_type:
+      guides: 1
+      media: 1
+      saas: 1
+      shop: 1
+      local: 1
+      company: 1
+    method: public_page
+    bot_friendly: partial
+  - id: youtube
+    title: YouTube
+    domains:
+      - youtube.com
+      - youtu.be
+    kind: channel
+    relevance_by_site_type:
+      guides: 1
+      media: 1
+      saas: 1
+      shop: 0
+      local: 0
+      company: 1
+    method: public_page
+    bot_friendly: no
+  - id: rutube
+    title: RuTube
+    domains:
+      - rutube.ru
+    kind: channel
+    relevance_by_site_type:
+      guides: 1
+      media: 1
+      saas: 0
+      shop: 0
+      local: 0
+      company: 1
+    method: public_page
+    bot_friendly: no
+  - id: pikabu
+    title: Pikabu
+    domains:
+      - pikabu.ru
+    kind: profile
+    relevance_by_site_type:
+      guides: 1
+      media: 1
+      saas: 0
+      shop: 0
+      local: 0
+      company: 0
+    method: agent_search
+    bot_friendly: no
+  - id: vc
+    title: vc.ru
+    domains:
+      - vc.ru
+    kind: profile
+    relevance_by_site_type:
+      guides: 1
+      media: 1
+      saas: 1
+      shop: 0
+      local: 0
+      company: 1
+    method: agent_search
+    bot_friendly: no
+  - id: habr
+    title: Habr
+    domains:
+      - habr.com
+    kind: profile
+    relevance_by_site_type:
+      guides: 1
+      media: 1
+      saas: 1
+      shop: 0
+      local: 0
+      company: 1
+    method: agent_search
+    bot_friendly: partial
+  - id: otzovik
+    title: Otzovik
+    domains:
+      - otzovik.com
+    kind: reviews
+    relevance_by_site_type:
+      guides: 0
+      media: 0
+      saas: 1
+      shop: 1
+      local: 1
+      company: 1
+    method: agent_search
+    bot_friendly: no
+  - id: yandex_business
+    title: Yandex Business
+    domains:
+      - yandex.ru
+    kind: card
+    relevance_by_site_type:
+      guides: 0
+      media: 0
+      saas: 0
+      shop: 1
+      local: 1
+      company: 1
+    method: agent_search
+    bot_friendly: no
+  - id: two_gis
+    title: 2GIS
+    domains:
+      - 2gis.ru
+    kind: card
+    relevance_by_site_type:
+      guides: 0
+      media: 0
+      saas: 0
+      shop: 1
+      local: 1
+      company: 1
+    method: agent_search
+    bot_friendly: no
+  - id: github
+    title: GitHub
+    domains:
+      - github.com
+    kind: org
+    relevance_by_site_type:
+      guides: 1
+      media: 0
+      saas: 1
+      shop: 0
+      local: 0
+      company: 1
+    method: public_page
+    bot_friendly: yes
+  - id: wikidata
+    title: Wikidata
+    domains:
+      - wikidata.org
+    kind: reference
+    relevance_by_site_type:
+      guides: 1
+      media: 1
+      saas: 1
+      shop: 1
+      local: 1
+      company: 1
+    method: api
+    bot_friendly: yes
+  - id: wikipedia
+    title: Wikipedia
+    domains:
+      - wikipedia.org
+    kind: reference
+    relevance_by_site_type:
+      guides: 1
+      media: 1
+      saas: 1
+      shop: 0
+      local: 0
+      company: 1
+    method: api
+    bot_friendly: yes

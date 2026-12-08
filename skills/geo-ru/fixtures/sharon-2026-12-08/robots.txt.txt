@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /office/
+Disallow: /chat
+
+Sitemap: https://ai.sharon-service.store/sitemap.xml

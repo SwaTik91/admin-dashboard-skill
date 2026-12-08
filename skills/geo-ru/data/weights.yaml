@@ -1,0 +1,110 @@
+rules_version: '2026-12-08'
+label: start-2026-12
+note: 'Стартовые экспертные гипотезы, не результат измерений. Калибровка по отчёту видимости в Алисе AI ещё не сделана.'
+blocks:
+  A: 14
+  B: 12
+  C: 22
+  D: 18
+  E: 8
+  F: 10
+  G: 6
+  H: 10
+checks:
+  A:
+    A1: 15
+    A2: 20
+    A3: 25
+    A4: 15
+    A5: 10
+    A6: 5
+    A7: 5
+    A8: 5
+  B:
+    B1: 20
+    B2: 15
+    B3: 20
+    B4: 15
+    B5: 10
+    B6: 8
+    B7: 7
+    B8: 5
+  D:
+    D1: 25
+    D2: 20
+    D3: 20
+    D4: 15
+    D5: 20
+  E:
+    E1: 25
+    E2: 25
+    E3: 20
+    E4: 20
+    E5: 10
+  F:
+    F1: 30
+    F2: 15
+    F3: 35
+    F4: 10
+    F5: 10
+  G:
+    G1: 35
+    G2: 35
+    G3: 30
+  H:
+    H1: 30
+    H2: 30
+    H3: 15
+    H4: 25
+platforms:
+  yandex:
+    A: 18
+    B: 14
+    C: 18
+    D: 18
+    E: 6
+    F: 8
+    G: 4
+    H: 14
+  google:
+    A: 16
+    B: 20
+    C: 22
+    D: 20
+    E: 10
+    F: 6
+    G: 6
+    H: 0
+  chatgpt:
+    A: 16
+    B: 12
+    C: 26
+    D: 14
+    E: 6
+    F: 14
+    G: 12
+    H: 0
+  perplexity:
+    A: 16
+    B: 12
+    C: 26
+    D: 12
+    E: 4
+    F: 20
+    G: 10
+    H: 0
+cite:
+  length_full_min: 60
+  length_full_max: 220
+  length_partial_min: 40
+  length_partial_max: 300
+  long_passage_words: 250
+  chunk_words: 220
+  merge_below: 40
+  fact_density_full: 2.5
+  thin_cap: 45
+  first_screen_words: 120
+crawl:
+  hard_cap_urls: 10000
+  budget_minutes: 30
+  rate_per_sec: 1

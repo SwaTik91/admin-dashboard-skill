@@ -1,0 +1,28 @@
+# Домены, ссылка на которые даёт полный балл K5.
+domains:
+  - gosuslugi.ru
+  - nalog.gov.ru
+  - cbr.ru
+  - publication.pravo.gov.ru
+  - pravo.gov.ru
+  - sfr.gov.ru
+  - pfr.gov.ru
+  - minzdrav.gov.ru
+  - rosstat.gov.ru
+  - kremlin.ru
+  - government.ru
+  - duma.gov.ru
+  - consultant.ru
+  - garant.ru
+  - wikipedia.org
+  - wikidata.org
+  - schema.org
+  - yandex.ru
+  - ya.ru
+  - cursor.com
+  - openai.com
+  - deepseek.com
+  - developers.google.com
+suffixes:
+  - gov.ru
+  - gosuslugi.ru

@@ -1,0 +1,269 @@
+[
+  {
+    "path": "/",
+    "url": "https://ai.sharon-service.store/",
+    "final": "https://ai.sharon-service.store/",
+    "status": 200,
+    "file": "home.html",
+    "bytes": 41635,
+    "headers": {
+      "Server": "nginx/1.18.0 (Ubuntu)",
+      "Date": "Tue, 08 Dec 2026 12:43:19 GMT",
+      "Content-Type": "text/html",
+      "Content-Length": "41635",
+      "Last-Modified": "Mon, 07 Dec 2026 12:01:52 GMT",
+      "Connection": "close",
+      "ETag": "\"6b16a030-a2a3\"",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  {
+    "path": "/robots.txt",
+    "url": "https://ai.sharon-service.store/robots.txt",
+    "final": "https://ai.sharon-service.store/robots.txt",
+    "status": 200,
+    "file": "robots.txt.txt",
+    "bytes": 112,
+    "headers": {
+      "Server": "nginx/1.18.0 (Ubuntu)",
+      "Date": "Tue, 08 Dec 2026 12:43:20 GMT",
+      "Content-Type": "text/plain",
+      "Content-Length": "112",
+      "Last-Modified": "Wed, 02 Dec 2026 16:23:35 GMT",
+      "Connection": "close",
+      "ETag": "\"6b104607-70\"",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  {
+    "path": "/sitemap.xml",
+    "url": "https://ai.sharon-service.store/sitemap.xml",
+    "final": "https://ai.sharon-service.store/sitemap.xml",
+    "status": 200,
+    "file": "sitemap.xml.xml",
+    "bytes": 6841,
+    "headers": {
+      "Server": "nginx/1.18.0 (Ubuntu)",
+      "Date": "Tue, 08 Dec 2026 12:43:20 GMT",
+      "Content-Type": "text/xml",
+      "Content-Length": "6841",
+      "Last-Modified": "Mon, 07 Dec 2026 19:22:28 GMT",
+      "Connection": "close",
+      "ETag": "\"6b170774-1ab9\"",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  {
+    "path": "/llms.txt",
+    "url": "https://ai.sharon-service.store/llms.txt",
+    "final": "https://ai.sharon-service.store/llms.txt",
+    "status": 404,
+    "file": "llms.txt.html",
+    "bytes": 162,
+    "headers": {
+      "Server": "nginx/1.18.0 (Ubuntu)",
+      "Date": "Tue, 08 Dec 2026 12:43:20 GMT",
+      "Content-Type": "text/html",
+      "Content-Length": "162",
+      "Connection": "close"
+    }
+  },
+  {
+    "path": "/poschitat/bolnichnyj",
+    "url": "https://ai.sharon-service.store/poschitat/bolnichnyj",
+    "final": "https://ai.sharon-service.store/poschitat/bolnichnyj",
+    "status": 200,
+    "file": "poschitat__bolnichnyj.html",
+    "bytes": 19501,
+    "headers": {
+      "Server": "nginx/1.18.0 (Ubuntu)",
+      "Date": "Tue, 08 Dec 2026 12:43:21 GMT",
+      "Content-Type": "text/html",
+      "Content-Length": "19501",
+      "Last-Modified": "Fri, 04 Dec 2026 09:49:51 GMT",
+      "Connection": "close",
+      "ETag": "\"6b128cbf-4c2d\"",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  {
+    "path": "/poschitat/",
+    "url": "https://ai.sharon-service.store/poschitat/",
+    "final": "https://ai.sharon-service.store/poschitat/",
+    "status": 200,
+    "file": "poschitat.html",
+    "bytes": 4746,
+    "headers": {
+      "Server": "nginx/1.18.0 (Ubuntu)",
+      "Date": "Tue, 08 Dec 2026 12:43:21 GMT",
+      "Content-Type": "text/html",
+      "Content-Length": "4746",
+      "Last-Modified": "Mon, 07 Dec 2026 12:01:52 GMT",
+      "Connection": "close",
+      "ETag": "\"6b16a030-128a\"",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  {
+    "path": "/napisat/",
+    "url": "https://ai.sharon-service.store/napisat/",
+    "final": "https://ai.sharon-service.store/napisat/",
+    "status": 200,
+    "file": "napisat.html",
+    "bytes": 10302,
+    "headers": {
+      "Server": "nginx/1.18.0 (Ubuntu)",
+      "Date": "Tue, 08 Dec 2026 12:43:22 GMT",
+      "Content-Type": "text/html",
+      "Content-Length": "10302",
+      "Last-Modified": "Mon, 07 Dec 2026 12:01:52 GMT",
+      "Connection": "close",
+      "ETag": "\"6b16a030-283e\"",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  {
+    "path": "/napisat/otzyv",
+    "url": "https://ai.sharon-service.store/napisat/otzyv",
+    "final": "https://ai.sharon-service.store/napisat/otzyv",
+    "status": 200,
+    "file": "napisat__otzyv.html",
+    "bytes": 8952,
+    "headers": {
+      "Server": "nginx/1.18.0 (Ubuntu)",
+      "Date": "Tue, 08 Dec 2026 12:43:22 GMT",
+      "Content-Type": "text/html",
+      "Content-Length": "8952",
+      "Last-Modified": "Thu, 03 Dec 2026 19:16:19 GMT",
+      "Connection": "close",
+      "ETag": "\"6b11c003-22f8\"",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  {
+    "path": "/instrumenty/",
+    "url": "https://ai.sharon-service.store/instrumenty/",
+    "final": "https://ai.sharon-service.store/instrumenty/",
+    "status": 200,
+    "file": "instrumenty.html",
+    "bytes": 3945,
+    "headers": {
+      "Server": "nginx/1.18.0 (Ubuntu)",
+      "Date": "Tue, 08 Dec 2026 12:43:22 GMT",
+      "Content-Type": "text/html",
+      "Content-Length": "3945",
+      "Last-Modified": "Thu, 03 Dec 2026 19:16:19 GMT",
+      "Connection": "close",
+      "ETag": "\"6b11c003-f69\"",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  {
+    "path": "/instrumenty/cursor",
+    "url": "https://ai.sharon-service.store/instrumenty/cursor",
+    "final": "https://ai.sharon-service.store/instrumenty/cursor",
+    "status": 200,
+    "file": "instrumenty__cursor.html",
+    "bytes": 47984,
+    "headers": {
+      "Server": "nginx/1.18.0 (Ubuntu)",
+      "Date": "Tue, 08 Dec 2026 12:43:23 GMT",
+      "Content-Type": "text/html",
+      "Content-Length": "47984",
+      "Last-Modified": "Thu, 03 Dec 2026 19:16:19 GMT",
+      "Connection": "close",
+      "ETag": "\"6b11c003-bb70\"",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  {
+    "path": "/instrumenty/deepseek",
+    "url": "https://ai.sharon-service.store/instrumenty/deepseek",
+    "final": "https://ai.sharon-service.store/instrumenty/deepseek",
+    "status": 200,
+    "file": "instrumenty__deepseek.html",
+    "bytes": 38932,
+    "headers": {
+      "Server": "nginx/1.18.0 (Ubuntu)",
+      "Date": "Tue, 08 Dec 2026 12:43:24 GMT",
+      "Content-Type": "text/html",
+      "Content-Length": "38932",
+      "Last-Modified": "Thu, 03 Dec 2026 19:16:19 GMT",
+      "Connection": "close",
+      "ETag": "\"6b11c003-9814\"",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  {
+    "path": "/privacy/",
+    "url": "https://ai.sharon-service.store/privacy/",
+    "final": "https://ai.sharon-service.store/privacy/",
+    "status": 200,
+    "file": "privacy.html",
+    "bytes": 7969,
+    "headers": {
+      "Server": "nginx/1.18.0 (Ubuntu)",
+      "Date": "Tue, 08 Dec 2026 12:43:24 GMT",
+      "Content-Type": "text/html",
+      "Content-Length": "7969",
+      "Last-Modified": "Thu, 03 Dec 2026 19:16:19 GMT",
+      "Connection": "close",
+      "ETag": "\"6b11c003-1f21\"",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  {
+    "path": "/skills/admin-dashboard",
+    "url": "https://ai.sharon-service.store/skills/admin-dashboard",
+    "final": "https://ai.sharon-service.store/skills/admin-dashboard/",
+    "status": 200,
+    "file": "skills__admin-dashboard.html",
+    "bytes": 11849,
+    "headers": {
+      "Server": "nginx/1.18.0 (Ubuntu)",
+      "Date": "Tue, 08 Dec 2026 12:43:25 GMT",
+      "Content-Type": "text/html",
+      "Content-Length": "11849",
+      "Last-Modified": "Mon, 07 Dec 2026 19:22:21 GMT",
+      "Connection": "close",
+      "ETag": "\"6b17076d-2e49\"",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  {
+    "path": "/skills/admin-dashboard/",
+    "url": "https://ai.sharon-service.store/skills/admin-dashboard/",
+    "final": "https://ai.sharon-service.store/skills/admin-dashboard/",
+    "status": 200,
+    "file": "skills__admin-dashboard.html",
+    "bytes": 11849,
+    "headers": {
+      "Server": "nginx/1.18.0 (Ubuntu)",
+      "Date": "Tue, 08 Dec 2026 12:43:25 GMT",
+      "Content-Type": "text/html",
+      "Content-Length": "11849",
+      "Last-Modified": "Mon, 07 Dec 2026 19:22:21 GMT",
+      "Connection": "close",
+      "ETag": "\"6b17076d-2e49\"",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  {
+    "path": "/favicon.ico",
+    "url": "https://ai.sharon-service.store/favicon.ico",
+    "final": "https://ai.sharon-service.store/favicon.ico",
+    "status": 200,
+    "file": "favicon.ico.bin",
+    "bytes": 1519,
+    "headers": {
+      "Server": "nginx/1.18.0 (Ubuntu)",
+      "Date": "Tue, 08 Dec 2026 12:43:26 GMT",
+      "Content-Type": "image/x-icon",
+      "Content-Length": "1519",
+      "Last-Modified": "Wed, 02 Dec 2026 14:23:58 GMT",
+      "Connection": "close",
+      "ETag": "\"6b1029fe-5ef\"",
+      "Accept-Ranges": "bytes"
+    }
+  }
+]
