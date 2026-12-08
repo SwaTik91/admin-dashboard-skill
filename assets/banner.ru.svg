@@ -23,7 +23,7 @@
     <text x="72" y="284" font-size="20" fill="#9ca3af">Админки для операторов, которые строит ваш агент.</text>
     <text x="72" y="316" font-size="20" fill="#9ca3af">Плотные таблицы, честные числа, реальная проверка.</text>
     <rect x="72" y="342" width="404" height="34" rx="8" fill="#0b0f17" stroke="#374151"/>
-    <text x="90" y="365" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#e5e7eb"><tspan fill="#22d3ee">$</tspan> npx skills add SwaTik91/admin-dashboard-skill</text>
+    <text x="90" y="365" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#e5e7eb"><tspan fill="#22d3ee">$</tspan> npx skills add SwaTik91/sharon-skills</text>
   </g>
   <!-- right: mini dashboard -->
   <g transform="translate(700 52)">

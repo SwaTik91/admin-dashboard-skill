@@ -1,6 +1,8 @@
 # Contributing
 
-Thanks for helping improve **Admin Dashboard Design**. Ideas, fixes and real-world feedback are welcome.
+Thanks for helping improve **Sharon Skills**. Ideas, fixes and real-world feedback are welcome.
+
+Installable skills live in `skills/<name>/` and need a `SKILL.md`. `skills/geo-ru/` is a draft specification only: do not add `SKILL.md` there until the skill is meant to be installed.
 
 ## Ways to help
 

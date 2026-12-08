@@ -1,10 +1,10 @@
 #!/bin/sh
 # Admin Dashboard Design - installer for the "admin-dashboard-design" agent skill.
 # Developed by Sharon Shalmiev and Miya - https://shalmievsharon.ru
-# Repository: https://github.com/SwaTik91/admin-dashboard-skill  (MIT License)
+# Repository: https://github.com/SwaTik91/sharon-skills  (MIT License)
 #
 # One command:
-#   curl -fsSL https://raw.githubusercontent.com/SwaTik91/admin-dashboard-skill/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/SwaTik91/sharon-skills/main/install.sh | sh
 #
 # Options (pass after "sh -s --" when piping):
 #   -g, --global        install for the current user (~/.cursor, ~/.claude, ~/.agents)
@@ -23,7 +23,7 @@
 set -eu
 
 NAME="admin-dashboard-design"
-REPO="SwaTik91/admin-dashboard-skill"
+REPO="SwaTik91/sharon-skills"
 REF="main"
 GLOBAL=0
 AGENTS=""
@@ -32,7 +32,7 @@ DIR=""
 usage() {
   cat <<'EOT'
 Admin Dashboard Design installer. Developed by Sharon Shalmiev and Miya, https://shalmievsharon.ru
-Usage: curl -fsSL https://raw.githubusercontent.com/SwaTik91/admin-dashboard-skill/main/install.sh | sh -s -- [options]
+Usage: curl -fsSL https://raw.githubusercontent.com/SwaTik91/sharon-skills/main/install.sh | sh -s -- [options]
   -g, --global        install for the current user (~/.cursor, ~/.claude, ~/.agents)
   -a, --agent LIST    comma list: cursor, claude, agents, all (default: auto-detect)
   -d, --dir PATH      install into PATH/admin-dashboard-design (overrides --agent)

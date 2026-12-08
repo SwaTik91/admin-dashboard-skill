@@ -6,8 +6,8 @@ metadata:
   author: Sharon Shalmiev and Miya
   homepage: https://shalmievsharon.ru
   page: https://ai.sharon-service.store/skills/admin-dashboard
-  repository: https://github.com/SwaTik91/admin-dashboard-skill
-  version: "1.0.0"
+  repository: https://github.com/SwaTik91/sharon-skills
+  version: "1.1.0"
 ---
 
 # Admin dashboard design
