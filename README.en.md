@@ -3,7 +3,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills format" src="https://img.shields.io/badge/format-Agent%20Skills-818cf8?style=flat-square"></a>
-  <a href="CHANGELOG.md"><img alt="Version 1.2.2" src="https://img.shields.io/badge/version-1.2.2-fbbf24?style=flat-square"></a>
+  <a href="CHANGELOG.md"><img alt="Version 1.2.3" src="https://img.shields.io/badge/version-1.2.3-fbbf24?style=flat-square"></a>
 </p>
 
 # Sharon Skills
@@ -53,9 +53,10 @@ curl -fsSL https://raw.githubusercontent.com/SwaTik91/sharon-skills/main/install
 curl -fsSL https://raw.githubusercontent.com/SwaTik91/sharon-skills/main/install.sh | sh -s -- --global
 curl -fsSL https://raw.githubusercontent.com/SwaTik91/sharon-skills/main/install.sh | sh -s -- --agent cursor,claude
 curl -fsSL https://raw.githubusercontent.com/SwaTik91/sharon-skills/main/install.sh | sh -s -- --dir ./my/skills
+curl -fsSL https://raw.githubusercontent.com/SwaTik91/sharon-skills/main/install.sh | sh -s -- --skill admin-dashboard-design
 ```
 
-The script copies only the `admin-dashboard-design` folder. Manually, unpack [`admin-dashboard-design.zip`](https://github.com/SwaTik91/sharon-skills/releases/latest) or the [skill page](https://ai.sharon-service.store/skills/admin-dashboard/) into `.cursor/skills/`, `.claude/skills/`, or `.agents/skills/`.
+By default the script installs `admin-dashboard-design`. The script copies the folder for the chosen skill. Manually, unpack [`admin-dashboard-design.zip`](https://github.com/SwaTik91/sharon-skills/releases/latest) or the [skill page](https://ai.sharon-service.store/skills/admin-dashboard/) into `.cursor/skills/`, `.claude/skills/`, or `.agents/skills/`.
 
 ## geo-ru
 
@@ -65,7 +66,13 @@ Audits a Russian-language site for readiness to search and AI answers. Yandex an
 npx skills add SwaTik91/sharon-skills --skill geo-ru
 ```
 
-`install.sh` still copies only `admin-dashboard-design`. geo-ru has no pipe-to-shell installer: clone the repository and copy the folder, or use the command above.
+Without Node.js:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/SwaTik91/sharon-skills/main/install.sh | sh -s -- --skill geo-ru
+```
+
+The script copies the whole `geo-ru` folder, including its scripts and block sub-skills. Both skills at once: `--skill all`.
 
 ## Layout
 
