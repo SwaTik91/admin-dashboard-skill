@@ -3,14 +3,14 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills format" src="https://img.shields.io/badge/format-Agent%20Skills-818cf8?style=flat-square"></a>
-  <a href="CHANGELOG.md"><img alt="Version 1.2.3" src="https://img.shields.io/badge/version-1.2.3-fbbf24?style=flat-square"></a>
+  <a href="CHANGELOG.md"><img alt="Version 1.2.4" src="https://img.shields.io/badge/version-1.2.4-fbbf24?style=flat-square"></a>
 </p>
 
 # Sharon Skills
 
 Общий репозиторий скиллов для агентов. Каждый скилл живёт в `skills/<имя>/` и ставится через CLI [skills](https://github.com/vercel-labs/skills), если в каталоге есть `SKILL.md`.
 
-**Разработчик:** Sharon Shalmiev and Miya · [shalmievsharon.ru](https://shalmievsharon.ru) · [страница admin-dashboard](https://ai.sharon-service.store/skills/admin-dashboard/)
+**Разработчик:** Sharon Shalmiev and Miya · [shalmievsharon.ru](https://shalmievsharon.ru) · [каталог скиллов](https://ai.sharon-service.store/skills/) · [страница admin-dashboard](https://ai.sharon-service.store/skills/admin-dashboard/) · [страница geo-ru](https://ai.sharon-service.store/skills/geo-ru/)
 
 Репозиторий: [SwaTik91/sharon-skills](https://github.com/SwaTik91/sharon-skills). Лицензия [MIT](LICENSE) остаётся в корне.
 
@@ -72,7 +72,7 @@ npx skills add SwaTik91/sharon-skills --skill geo-ru
 curl -fsSL https://raw.githubusercontent.com/SwaTik91/sharon-skills/main/install.sh | sh -s -- --skill geo-ru
 ```
 
-Скрипт копирует всю папку `geo-ru`, вместе со скриптами и блочными под-скиллами. Оба скилла сразу: `--skill all`.
+Скрипт копирует всю папку `geo-ru`, вместе со скриптами и блочными под-скиллами. Оба скилла сразу: `--skill all`. Вручную: архив [`geo-ru.zip`](https://github.com/SwaTik91/sharon-skills/releases/latest) или [страница скилла](https://ai.sharon-service.store/skills/geo-ru/) в `.cursor/skills/`, `.claude/skills/` или `.agents/skills/`.
 
 ## Структура
 
