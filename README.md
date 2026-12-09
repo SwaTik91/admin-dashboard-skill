@@ -3,7 +3,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills format" src="https://img.shields.io/badge/format-Agent%20Skills-818cf8?style=flat-square"></a>
-  <a href="CHANGELOG.md"><img alt="Version 1.2.2" src="https://img.shields.io/badge/version-1.2.2-fbbf24?style=flat-square"></a>
+  <a href="CHANGELOG.md"><img alt="Version 1.2.3" src="https://img.shields.io/badge/version-1.2.3-fbbf24?style=flat-square"></a>
 </p>
 
 # Sharon Skills
@@ -53,9 +53,10 @@ curl -fsSL https://raw.githubusercontent.com/SwaTik91/sharon-skills/main/install
 curl -fsSL https://raw.githubusercontent.com/SwaTik91/sharon-skills/main/install.sh | sh -s -- --global
 curl -fsSL https://raw.githubusercontent.com/SwaTik91/sharon-skills/main/install.sh | sh -s -- --agent cursor,claude
 curl -fsSL https://raw.githubusercontent.com/SwaTik91/sharon-skills/main/install.sh | sh -s -- --dir ./my/skills
+curl -fsSL https://raw.githubusercontent.com/SwaTik91/sharon-skills/main/install.sh | sh -s -- --skill admin-dashboard-design
 ```
 
-Скрипт копирует только папку `admin-dashboard-design`. Вручную: архив [`admin-dashboard-design.zip`](https://github.com/SwaTik91/sharon-skills/releases/latest) или [страница скилла](https://ai.sharon-service.store/skills/admin-dashboard/) в `.cursor/skills/`, `.claude/skills/` или `.agents/skills/`.
+По умолчанию скрипт ставит `admin-dashboard-design`. Скрипт копирует папку выбранного скилла. Вручную: архив [`admin-dashboard-design.zip`](https://github.com/SwaTik91/sharon-skills/releases/latest) или [страница скилла](https://ai.sharon-service.store/skills/admin-dashboard/) в `.cursor/skills/`, `.claude/skills/` или `.agents/skills/`.
 
 ## geo-ru
 
@@ -65,7 +66,13 @@ curl -fsSL https://raw.githubusercontent.com/SwaTik91/sharon-skills/main/install
 npx skills add SwaTik91/sharon-skills --skill geo-ru
 ```
 
-`install.sh` по-прежнему копирует только `admin-dashboard-design`. Для geo-ru отдельного установщика нет: каталог копируют после `git clone` или ставят командой выше.
+Без Node.js:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/SwaTik91/sharon-skills/main/install.sh | sh -s -- --skill geo-ru
+```
+
+Скрипт копирует всю папку `geo-ru`, вместе со скриптами и блочными под-скиллами. Оба скилла сразу: `--skill all`.
 
 ## Структура
 

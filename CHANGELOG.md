@@ -4,6 +4,16 @@ All notable changes to this project are documented here. Format based on [Keep a
 
 ## [Unreleased]
 
+## [1.2.3] - 2026-12-09
+
+### Added
+- `install.sh` accepts `--skill <name>` (`-s`): `admin-dashboard-design`, `geo-ru`, or `all`. The default is still `admin-dashboard-design`, so existing one-line installs behave as before. `--skill geo-ru` copies the whole `geo-ru` folder.
+- Release `v1.2.3` ships two archives, `admin-dashboard-design.zip` and `geo-ru.zip`, each with the skill folder at the root.
+
+### Changed
+- The repository description and topics on GitHub cover both skills, `admin-dashboard-design` and `geo-ru`.
+- The README (Russian and English) documents `install.sh --skill` in the install sections of both skills.
+
 ## [1.2.2] - 2026-12-08
 
 ### Fixed
