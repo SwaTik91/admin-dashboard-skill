@@ -12,9 +12,17 @@
 npx skills add SwaTik91/sharon-skills --skill geo-ru
 ```
 
-Без `--skill` установщик показывает оба скилла каталога и просит выбрать. `install.sh` в корне копирует только `admin-dashboard-design` и geo-ru не ставит.
+Без `--skill` установщик показывает оба скилла каталога и просит выбрать.
 
-Вручную: склонировать репозиторий и скопировать папку `skills/geo-ru` в каталог скиллов агента. Отдельного установщика через трубу в оболочку нет.
+Без Node.js:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/SwaTik91/sharon-skills/main/install.sh | sh -s -- --skill geo-ru
+```
+
+`install.sh` копирует всю папку `geo-ru`. Параметр `--skill all` ставит оба скилла каталога.
+
+Вручную: скачать `geo-ru.zip` из [релиза](https://github.com/SwaTik91/sharon-skills/releases/latest) или склонировать репозиторий и скопировать папку `skills/geo-ru` в каталог скиллов агента. Страница скилла: [ai.sharon-service.store/skills/geo-ru](https://ai.sharon-service.store/skills/geo-ru/).
 
 Нужен Python 3.10 или новее. Сторонние пакеты и ключи не нужны.
 

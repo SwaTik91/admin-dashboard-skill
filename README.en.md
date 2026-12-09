@@ -3,14 +3,14 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills format" src="https://img.shields.io/badge/format-Agent%20Skills-818cf8?style=flat-square"></a>
-  <a href="CHANGELOG.md"><img alt="Version 1.2.3" src="https://img.shields.io/badge/version-1.2.3-fbbf24?style=flat-square"></a>
+  <a href="CHANGELOG.md"><img alt="Version 1.2.4" src="https://img.shields.io/badge/version-1.2.4-fbbf24?style=flat-square"></a>
 </p>
 
 # Sharon Skills
 
 Shared repository of agent skills. Each skill lives in `skills/<name>/` and is installable with the [skills](https://github.com/vercel-labs/skills) CLI when that directory contains a `SKILL.md`.
 
-**Developed by:** Sharon Shalmiev and Miya · [shalmievsharon.ru](https://shalmievsharon.ru) · [admin-dashboard page](https://ai.sharon-service.store/skills/admin-dashboard/)
+**Developed by:** Sharon Shalmiev and Miya · [shalmievsharon.ru](https://shalmievsharon.ru) · [skills catalog](https://ai.sharon-service.store/skills/) · [admin-dashboard page](https://ai.sharon-service.store/skills/admin-dashboard/) · [geo-ru page](https://ai.sharon-service.store/skills/geo-ru/)
 
 Repository: [SwaTik91/sharon-skills](https://github.com/SwaTik91/sharon-skills). The [MIT](LICENSE) license stays at the root.
 
@@ -72,7 +72,7 @@ Without Node.js:
 curl -fsSL https://raw.githubusercontent.com/SwaTik91/sharon-skills/main/install.sh | sh -s -- --skill geo-ru
 ```
 
-The script copies the whole `geo-ru` folder, including its scripts and block sub-skills. Both skills at once: `--skill all`.
+The script copies the whole `geo-ru` folder, including its scripts and block sub-skills. Both skills at once: `--skill all`. Manually, unpack [`geo-ru.zip`](https://github.com/SwaTik91/sharon-skills/releases/latest) or the [skill page](https://ai.sharon-service.store/skills/geo-ru/) into `.cursor/skills/`, `.claude/skills/`, or `.agents/skills/`.
 
 ## Layout
 

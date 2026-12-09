@@ -4,6 +4,16 @@ All notable changes to this project are documented here. Format based on [Keep a
 
 ## [Unreleased]
 
+## [1.2.4] - 2026-12-09
+
+### Added
+- Site pages for the skills on ai.sharon-service.store: the catalog https://ai.sharon-service.store/skills/ and the `geo-ru` page https://ai.sharon-service.store/skills/geo-ru/. The README (Russian and English) links to both, next to the existing `admin-dashboard` page.
+
+### Changed
+- `skills/geo-ru/README.md` describes `install.sh --skill geo-ru` and the `geo-ru.zip` release archive. It no longer says that `install.sh` cannot install `geo-ru`. The skill itself is unchanged, `geo-ru` stays at 0.5.2. `MANIFEST.sha256` is updated for the README.
+- The repository homepage points at the catalog page.
+- Release `v1.2.4` ships `admin-dashboard-design.zip` and `geo-ru.zip` again.
+
 ## [1.2.3] - 2026-12-09
 
 ### Added
